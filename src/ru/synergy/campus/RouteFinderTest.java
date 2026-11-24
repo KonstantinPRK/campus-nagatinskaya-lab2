@@ -45,6 +45,10 @@ public final class RouteFinderTest {
                 graph, "Вход", "Неизвестная аудитория", Set.of()
         );
         check(!unknownPoint.isSuccessful(), "Неизвестная точка должна вызвать ошибку");
+        check(
+                unknownPoint.getStatus() == RouteStatus.POINT_NOT_FOUND,
+                "Для неизвестной точки нужен код POINT_NOT_FOUND"
+        );
 
         RouteResult noRoute = finder.findRoute(
                 graph,

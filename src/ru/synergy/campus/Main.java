@@ -7,33 +7,35 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        CampusGraph graph = CampusGraph.createNagatinskayaDemo();
-        RouteFinder finder = new RouteFinder();
+        CampusRepository repository = InMemoryCampusRepository.createNagatinskayaDemo();
+        RouteService service = new RouteService(repository, new RouteFinder());
+        RouteController controller = new RouteController(service);
+        RouteFormatter formatter = new RouteFormatter();
 
-        printResult(
-                "Обычный маршрут",
-                finder.findRoute(graph, "Вход", "Кабинет 830", Set.of())
-        );
+        System.out.println("Навигатор кампуса «Нагатинская»");
+        System.out.println("Доступно точек: " + controller.listPoints().data().size());
 
-        printResult(
+        System.out.println(formatter.format(
+                "Успешный запрос POST /api/routes/search",
+                controller.searchRoute(new RouteRequest(
+                        "Вход", "Кабинет 830", Set.of()
+                ))
+        ));
+
+        System.out.println(formatter.format(
                 "Маршрут при закрытом лифте",
-                finder.findRoute(
-                        graph,
+                controller.searchRoute(new RouteRequest(
                         "Вход",
                         "Кабинет 830",
                         Set.of("Лифт 1 этажа", "Лифт 7 этажа", "Лифт 8 этажа")
-                )
-        );
-    }
+                ))
+        ));
 
-    private static void printResult(String title, RouteResult result) {
-        System.out.println("\n" + title);
-        System.out.println(result.getMessage());
-
-        if (result.isSuccessful()) {
-            for (int step = 0; step < result.getRoute().size(); step++) {
-                System.out.printf("%d. %s%n", step + 1, result.getRoute().get(step));
-            }
-        }
+        System.out.println(formatter.format(
+                "Ошибочный запрос POST /api/routes/search",
+                controller.searchRoute(new RouteRequest(
+                        "Вход", "Аудитория 999", Set.of()
+                ))
+        ));
     }
 }

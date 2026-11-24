@@ -20,16 +20,25 @@ public final class RouteFinder {
             Set<String> blockedPoints
     ) {
         if (graph == null) {
-            return RouteResult.failure("Граф кампуса не задан");
+            return RouteResult.failure(RouteStatus.GRAPH_NOT_SET, "Граф кампуса не задан");
         }
         if (start == null || start.isBlank() || destination == null || destination.isBlank()) {
-            return RouteResult.failure("Необходимо выбрать обе точки маршрута");
+            return RouteResult.failure(
+                    RouteStatus.VALIDATION_ERROR,
+                    "Необходимо выбрать обе точки маршрута"
+            );
         }
         if (!graph.contains(start) || !graph.contains(destination)) {
-            return RouteResult.failure("Одна из выбранных точек отсутствует на карте");
+            return RouteResult.failure(
+                    RouteStatus.POINT_NOT_FOUND,
+                    "Одна из выбранных точек отсутствует на карте"
+            );
         }
         if (start.equals(destination)) {
-            return RouteResult.failure("Начальная и конечная точки совпадают");
+            return RouteResult.failure(
+                    RouteStatus.SAME_POINT,
+                    "Начальная и конечная точки совпадают"
+            );
         }
 
         Set<String> blocked = blockedPoints == null
@@ -37,7 +46,10 @@ public final class RouteFinder {
                 : new HashSet<>(blockedPoints);
 
         if (blocked.contains(start) || blocked.contains(destination)) {
-            return RouteResult.failure("Начальная или конечная точка временно недоступна");
+            return RouteResult.failure(
+                    RouteStatus.POINT_BLOCKED,
+                    "Начальная или конечная точка временно недоступна"
+            );
         }
 
         Queue<String> queue = new ArrayDeque<>();
@@ -63,7 +75,10 @@ public final class RouteFinder {
             }
         }
 
-        return RouteResult.failure("Маршрут между выбранными точками не найден");
+        return RouteResult.failure(
+                RouteStatus.ROUTE_NOT_FOUND,
+                "Маршрут между выбранными точками не найден"
+        );
     }
 
     private List<String> restoreRoute(
