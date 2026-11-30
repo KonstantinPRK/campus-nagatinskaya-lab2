@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="736" viewBox="0 0 1360 736" role="img" aria-labelledby="title desc">
+  <title id="title">Компоненты навигатора кампуса</title>
+  <desc id="desc">Main использует RouteController и RouteFormatter. Контроллер обращается к RouteService. Сервис вызывает RouteFinder и получает граф через CampusRepository. InMemoryCampusRepository реализует этот интерфейс.</desc>
+  <defs>
+    <marker id="use" markerUnits="userSpaceOnUse" viewBox="0 0 15 17" refX="13" refY="8.5" markerWidth="15" markerHeight="17" orient="auto">
+      <path d="M 2 2 L 13 8.5 L 2 15" fill="none" stroke="#28445b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="implements" markerUnits="userSpaceOnUse" viewBox="0 0 19 20" refX="17" refY="10" markerWidth="19" markerHeight="20" orient="auto">
+      <path d="M 2 2 L 17 10 L 2 18 Z" fill="white" stroke="#28445b" stroke-width="2.2" stroke-linejoin="round"/>
+    </marker>
+    <g id="component">
+      <rect x="0" y="0" width="316" height="128" rx="5" fill="white" stroke="#365168" stroke-width="2"/>
+      <path d="M 2 4 Q 2 2 5 2 H 311 Q 314 2 314 5 V 35 H 2 Z" fill="#e4eff6"/>
+      <text x="17" y="25" class="stereo">«component»</text>
+    </g>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #183349; }
+      .stereo { font-size: 18px; }
+      .name { font-size: 28px; font-weight: bold; }
+      .body { font-size: 20px; }
+      .link { fill: none; stroke: #28445b; stroke-width: 2.6; stroke-dasharray: 8 5; stroke-linejoin: round; }
+      .legend { font-size: 20px; }
+    </style>
+  </defs>
+  <rect width="1360" height="736" fill="white"/>
+  <text x="680" y="53" text-anchor="middle" font-size="37" font-weight="bold">Компоненты навигатора кампуса</text>
+  <text x="680" y="85" text-anchor="middle" font-size="21">Поиск маршрута в локальном Java-приложении</text>
+
+  <!-- Dependencies used while handling a request. Object construction is omitted. -->
+  <g class="link" marker-end="url(#use)">
+    <path id="main-controller" d="M 370 183 H 502"/>
+    <path id="controller-service" d="M 822 183 H 958"/>
+    <path id="main-formatter" d="M 212 247 V 387"/>
+    <path id="service-finder" d="M 1040 247 V 316 H 664 V 387"/>
+    <path id="service-repository" d="M 1176 247 V 387"/>
+  </g>
+
+  <g transform="translate(54,118)">
+    <use href="#component" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#component"/>
+    <text x="17" y="74" class="name">Main</text>
+    <text x="17" y="106" class="body">Запуск примеров и вывод</text>
+  </g>
+  <g transform="translate(505,118)">
+    <use href="#component" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#component"/>
+    <text x="17" y="74" class="name">RouteController</text>
+    <text x="17" y="106" class="body">Три операции локального API</text>
+  </g>
+  <g transform="translate(961,118)">
+    <use href="#component" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#component"/>
+    <text x="17" y="74" class="name">RouteService</text>
+    <text x="17" y="106" class="body">Получение карты и поиск</text>
+  </g>
+  <g transform="translate(54,390)">
+    <use href="#component" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#component"/>
+    <text x="17" y="74" class="name">RouteFormatter</text>
+    <text x="17" y="106" class="body">Форматирование ответа</text>
+  </g>
+  <g transform="translate(505,390)">
+    <use href="#component" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#component"/>
+    <text x="17" y="74" class="name">RouteFinder</text>
+    <text x="17" y="106" class="body">Поиск в ширину (BFS)</text>
+  </g>
+  <g transform="translate(922,390)">
+    <rect width="394" height="276" rx="5" fill="white" stroke="#365168" stroke-width="2"/>
+    <path d="M 2 4 Q 2 2 5 2 H 389 Q 392 2 392 5 V 35 H 2 Z" fill="#e4eff6"/>
+    <text x="17" y="25" class="stereo">«component»</text>
+    <text x="17" y="73" class="name">Хранилище карты</text>
+    <rect x="18" y="88" width="358" height="68" rx="3" fill="white" stroke="#7c94a4" stroke-width="1.5"/>
+    <text x="197" y="112" text-anchor="middle" font-size="17">«interface»</text>
+    <text x="197" y="141" text-anchor="middle" font-size="23" font-weight="bold">CampusRepository</text>
+    <path class="link" marker-end="url(#implements)" id="repository-realization" d="M 197 210 V 159"/>
+    <rect x="18" y="211" width="358" height="45" rx="3" fill="white" stroke="#7c94a4" stroke-width="1.5"/>
+    <text x="197" y="240" text-anchor="middle" font-size="22">InMemoryCampusRepository</text>
+  </g>
+
+  <g class="body">
+    <text x="228" y="320">format(…)</text>
+    <text x="825" y="302" text-anchor="middle">findRoute(…)</text>
+    <text x="1190" y="322">getGraph()</text>
+  </g>
+
+  <g class="legend">
+    <path class="link" marker-end="url(#use)" d="M 54 599 H 118"/>
+    <text x="139" y="606">Использует компонент</text>
+    <path class="link" marker-end="url(#implements)" d="M 54 642 H 118"/>
+    <text x="139" y="649">Реализует интерфейс</text>
+  </g>
+</svg>

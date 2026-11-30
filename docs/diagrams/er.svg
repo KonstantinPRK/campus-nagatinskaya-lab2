@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="891" viewBox="0 0 1500 891" role="img" aria-labelledby="title description">
+<title id="title">Модель данных поиска маршрута</title>
+<desc id="description">Шесть сущностей и девять связей. Переход соединяет две точки. Запрос разрешает введённые названия и задаёт исключения. Обработанный запрос даёт один результат. Его упорядоченные шаги указывают на точки.</desc>
+<defs>
+  <g id="one"><path d="M 6 -7 V 7 M 15 -7 V 7"/></g>
+  <g id="zero-one"><path d="M 6 -7 V 7"/><circle cx="20" cy="0" r="5.7" fill="#fff"/></g>
+  <g id="zero-many"><path d="M 0 -8 L 14 0 L 0 8"/><circle cx="25" cy="0" r="5.7" fill="#fff"/></g>
+</defs>
+<style>
+  text {font-family:Arial,'DejaVu Sans',sans-serif;fill:#152F43}
+  .title {font-size:38px;font-weight:700}
+  .subtitle,.note {font-size:21px}
+  .name {font-size:23px;font-weight:700}
+  .attr {font-size:20px}
+  .verb {font-size:19px;fill:#234D68}
+  .relation,.symbol {fill:none;stroke:#284D65;stroke-width:2.3;stroke-linejoin:round}
+  .legend {font-size:19px}
+</style>
+<rect width="1500" height="891" fill="#fff"/>
+<text x="38" y="56" text-anchor="start" class="title">Модель данных поиска маршрута</text>
+<text x="40" y="91" text-anchor="start" class="subtitle">Логическая ER-модель обработанного запроса. Карта и результаты поиска представлены в памяти.</text>
+<g id="connection" transform="translate(38 340)">
+  <title>Переход</title>
+  <rect width="250" height="122" rx="8" fill="#ffffff" stroke="#23425B" stroke-width="2"/>
+  <path d="M 8 1 H 242 Q 249 1 249 8 V 45 H 1 V 8 Q 1 1 8 1 Z" fill="#E8F2F8"/>
+  <path d="M 1 45 H 249" stroke="#93ADBE" stroke-width="1"/>
+  <text x="16" y="30" class="name">Переход</text>
+  <text x="16" y="72" class="attr">Конец A</text>
+  <text x="16" y="98" class="attr">Конец B</text>
+</g>
+<g id="point" transform="translate(485 340)">
+  <title>Точка кампуса</title>
+  <rect width="258" height="122" rx="8" fill="#ffffff" stroke="#23425B" stroke-width="2"/>
+  <path d="M 8 1 H 250 Q 257 1 257 8 V 45 H 1 V 8 Q 1 1 8 1 Z" fill="#E8F2F8"/>
+  <path d="M 1 45 H 257" stroke="#93ADBE" stroke-width="1"/>
+  <text x="16" y="30" class="name">Точка кампуса</text>
+  <text x="16" y="72" class="attr">Название точки</text>
+</g>
+<g id="request" transform="translate(1030 340)">
+  <title>Запрос поиска</title>
+  <rect width="432" height="122" rx="8" fill="#ffffff" stroke="#23425B" stroke-width="2"/>
+  <path d="M 8 1 H 424 Q 431 1 431 8 V 45 H 1 V 8 Q 1 1 8 1 Z" fill="#E8F2F8"/>
+  <path d="M 1 45 H 431" stroke="#93ADBE" stroke-width="1"/>
+  <text x="16" y="30" class="name">Запрос поиска</text>
+  <text x="16" y="72" class="attr">Введённое начало</text>
+  <text x="16" y="98" class="attr">Введённое назначение</text>
+</g>
+<g id="exclusion" transform="translate(603 132)">
+  <title>Исключённая точка запроса</title>
+  <rect width="375" height="114" rx="8" fill="#ffffff" stroke="#23425B" stroke-width="2"/>
+  <path d="M 8 1 H 367 Q 374 1 374 8 V 45 H 1 V 8 Q 1 1 8 1 Z" fill="#E8F2F8"/>
+  <path d="M 1 45 H 374" stroke="#93ADBE" stroke-width="1"/>
+  <text x="16" y="30" class="name">Исключённая точка запроса</text>
+  <text x="16" y="72" class="attr">Пара «запрос, точка» уникальна</text>
+</g>
+<g id="step" transform="translate(485 575)">
+  <title>Шаг маршрута</title>
+  <rect width="258" height="114" rx="8" fill="#ffffff" stroke="#23425B" stroke-width="2"/>
+  <path d="M 8 1 H 250 Q 257 1 257 8 V 45 H 1 V 8 Q 1 1 8 1 Z" fill="#E8F2F8"/>
+  <path d="M 1 45 H 257" stroke="#93ADBE" stroke-width="1"/>
+  <text x="16" y="30" class="name">Шаг маршрута</text>
+  <text x="16" y="72" class="attr">Позиция в результате</text>
+</g>
+<g id="result" transform="translate(1030 575)">
+  <title>Результат поиска</title>
+  <rect width="432" height="114" rx="8" fill="#ffffff" stroke="#23425B" stroke-width="2"/>
+  <path d="M 8 1 H 424 Q 431 1 431 8 V 45 H 1 V 8 Q 1 1 8 1 Z" fill="#E8F2F8"/>
+  <path d="M 1 45 H 431" stroke="#93ADBE" stroke-width="1"/>
+  <text x="16" y="30" class="name">Результат поиска</text>
+  <text x="16" y="72" class="attr">Статус</text>
+  <text x="16" y="98" class="attr">Сообщение</text>
+</g>
+<g id="rel-end-a" class="relation"><path d="M 288 379 H 485"/><use xlink:href="#zero-many" transform="translate(288 379) rotate(0)"/><use xlink:href="#one" transform="translate(485 379) rotate(180)"/></g><text x="387" y="368" text-anchor="middle" class="verb">конец A</text>
+<g id="rel-end-b" class="relation"><path d="M 288 430 H 485"/><use xlink:href="#zero-many" transform="translate(288 430) rotate(0)"/><use xlink:href="#one" transform="translate(485 430) rotate(180)"/></g><text x="387" y="419" text-anchor="middle" class="verb">конец B</text>
+<g id="rel-start" class="relation"><path d="M 743 379 H 1030"/><use xlink:href="#zero-one" transform="translate(743 379) rotate(0)"/><use xlink:href="#zero-many" transform="translate(1030 379) rotate(180)"/></g><text x="885" y="368" text-anchor="middle" class="verb">начало маршрута</text>
+<g id="rel-destination" class="relation"><path d="M 743 430 H 1030"/><use xlink:href="#zero-one" transform="translate(743 430) rotate(0)"/><use xlink:href="#zero-many" transform="translate(1030 430) rotate(180)"/></g><text x="885" y="419" text-anchor="middle" class="verb">назначение</text>
+<g id="rel-excluded-point" class="relation"><path d="M 553 340 V 187 H 603"/><use xlink:href="#one" transform="translate(553 340) rotate(-90)"/><use xlink:href="#zero-many" transform="translate(603 187) rotate(180)"/></g><text x="568" y="289" text-anchor="start" class="verb">исключает точку</text>
+<g id="rel-exclusion-owner" class="relation"><path d="M 978 187 H 1198 V 340"/><use xlink:href="#zero-many" transform="translate(978 187) rotate(0)"/><use xlink:href="#one" transform="translate(1198 340) rotate(-90)"/></g><text x="1182" y="289" text-anchor="end" class="verb">действует для запроса</text>
+<g id="rel-step-point" class="relation"><path d="M 614 462 V 575"/><use xlink:href="#one" transform="translate(614 462) rotate(90)"/><use xlink:href="#zero-many" transform="translate(614 575) rotate(-90)"/></g><text x="632" y="525" text-anchor="start" class="verb">указывает на точку</text>
+<g id="rel-request-result" class="relation"><path d="M 1198 462 V 575"/><use xlink:href="#one" transform="translate(1198 462) rotate(90)"/><use xlink:href="#one" transform="translate(1198 575) rotate(-90)"/></g><text x="1217" y="525" text-anchor="start" class="verb">даёт результат</text>
+<g id="rel-ordered-steps" class="relation"><path d="M 743 632 H 1030"/><use xlink:href="#zero-many" transform="translate(743 632) rotate(0)"/><use xlink:href="#one" transform="translate(1030 632) rotate(180)"/></g><text x="887" y="621" text-anchor="middle" class="verb">содержит шаги</text>
+<path d="M 38 725 H 1462" stroke="#B6CBD8"/>
+<text x="40" y="765" text-anchor="start" class="name">Кратность</text>
+<g class="symbol"><path d="M 214 758 H 253"/><use xlink:href="#one" transform="translate(214 758) rotate(0)"/></g>
+<text x="268" y="765" text-anchor="start" class="legend">ровно один (1)</text>
+<g class="symbol"><path d="M 490 758 H 530"/><use xlink:href="#zero-one" transform="translate(490 758) rotate(0)"/></g>
+<text x="545" y="765" text-anchor="start" class="legend">ноль или один (0..1)</text>
+<g class="symbol"><path d="M 830 758 H 874"/><use xlink:href="#zero-many" transform="translate(830 758) rotate(0)"/></g>
+<text x="889" y="765" text-anchor="start" class="legend">ноль или несколько (0..N)</text>
+<text x="40" y="813" text-anchor="start" class="note">Начало и назначение связываются с точками по названию. При ошибке у результата 0 шагов, при успехе — 2 и более.</text>
+<text x="40" y="849" text-anchor="start" class="note">В исключения входят известные точки из blockedPoints для данного запроса. Неизвестные названия в этом наборе пропускаются.</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="910" viewBox="0 0 960 910" role="img" aria-labelledby="title desc">
+  <title id="title">Граф переходов кампуса «Нагатинская»</title>
+  <desc id="desc">Этажи с восьмого по первый показаны сверху вниз. Лифт первого этажа соединён с лифтами седьмого и восьмого этажей отдельными рёбрами. Лестница соединяет соседние этажи.</desc>
+  <style>text{font-family:Arial,'DejaVu Sans',sans-serif;fill:#162f4a}.title{font-size:34px;font-weight:700}.sub{font-size:21px;fill:#465c70}.floor{font-size:23px;font-weight:700;fill:#496075}.node{font-size:20px}.line{stroke:#324c64;stroke-width:2.8;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+  <rect width="960" height="910" fill="white"/>
+  <text class="title" x="32" y="50">Граф переходов кампуса «Нагатинская»</text>
+  <text class="sub" x="33" y="85">19 точек и 20 двусторонних переходов</text>
+  <text x="28" y="123" font-size="16" font-weight="700" fill="#496075">ЭТАЖ</text>
+  <g id="floor-guides" stroke="#e9eef2" stroke-width="1"><path d="M 28 258 H 930"/><path d="M 28 382 H 930"/><path d="M 28 438 H 930"/><path d="M 28 494 H 930"/><path d="M 28 550 H 930"/><path d="M 28 606 H 930"/><path d="M 28 662 H 930"/><path d="M 28 840 H 930"/></g>
+  <g id="floor-labels"><text class="floor" text-anchor="middle" x="51" y="736">1</text><text class="floor" text-anchor="middle" x="51" y="642">2</text><text class="floor" text-anchor="middle" x="51" y="586">3</text><text class="floor" text-anchor="middle" x="51" y="530">4</text><text class="floor" text-anchor="middle" x="51" y="474">5</text><text class="floor" text-anchor="middle" x="51" y="418">6</text><text class="floor" text-anchor="middle" x="51" y="308">7</text><text class="floor" text-anchor="middle" x="51" y="216">8</text></g>
+  <g id="edges" class="line">
+    <path data-from="Лестница 1 этажа" data-to="Лестница 2 этажа" d="M 810 709 V 653"/>
+    <path data-from="Лестница 2 этажа" data-to="Лестница 3 этажа" d="M 810 615 V 597"/>
+    <path data-from="Лестница 3 этажа" data-to="Лестница 4 этажа" d="M 810 559 V 541"/>
+    <path data-from="Лестница 4 этажа" data-to="Лестница 5 этажа" d="M 810 503 V 485"/>
+    <path data-from="Лестница 5 этажа" data-to="Лестница 6 этажа" d="M 810 447 V 429"/>
+    <path data-from="Лестница 6 этажа" data-to="Лестница 7 этажа" d="M 810 391 V 319"/>
+    <path data-from="Лестница 7 этажа" data-to="Лестница 8 этажа" d="M 810 281 V 227"/>
+    <path data-from="Лифт 1 этажа" data-to="Лифт 7 этажа" d="M 235 709 V 319"/>
+    <path data-from="Лифт 1 этажа" data-to="Лифт 8 этажа" d="M 153 728 H 107 V 208 H 153"/>
+    <path data-from="Лифт 7 этажа" data-to="Коридор 7 этажа" d="M 317 300 H 412"/>
+    <path data-from="Коридор 7 этажа" data-to="Лестница 7 этажа" d="M 608 300 H 710"/>
+    <path data-from="Лифт 8 этажа" data-to="Коридор 8 этажа" d="M 317 208 H 412"/>
+    <path data-from="Коридор 8 этажа" data-to="Лестница 8 этажа" d="M 608 208 H 710"/>
+    <path data-from="Лифт 1 этажа" data-to="Холл 1 этажа" d="M 317 728 H 415"/>
+    <path data-from="Холл 1 этажа" data-to="Лестница 1 этажа" d="M 605 728 H 710"/>
+    <path data-from="Коридор 8 этажа" data-to="Аудитория 801" d="M 478 189 V 174 H 392 V 160"/>
+    <path data-from="Коридор 8 этажа" data-to="Кабинет 830" d="M 542 189 V 174 H 628 V 160"/>
+    <path data-from="Коридор 7 этажа" data-to="Аудитория 701" d="M 510 319 V 334"/>
+    <path data-from="Холл 1 этажа" data-to="Вход" d="M 478 747 V 761 H 392 V 777"/>
+    <path data-from="Холл 1 этажа" data-to="Столовая" d="M 542 747 V 761 H 628 V 777"/>
+  </g>
+  <g id="points">
+    <g data-point="Лестница 1 этажа"><rect x="710" y="709" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="735" text-anchor="middle">Лестница 1 этажа</text></g>
+    <g data-point="Лестница 2 этажа"><rect x="710" y="615" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="641" text-anchor="middle">Лестница 2 этажа</text></g>
+    <g data-point="Лестница 3 этажа"><rect x="710" y="559" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="585" text-anchor="middle">Лестница 3 этажа</text></g>
+    <g data-point="Лестница 4 этажа"><rect x="710" y="503" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="529" text-anchor="middle">Лестница 4 этажа</text></g>
+    <g data-point="Лестница 5 этажа"><rect x="710" y="447" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="473" text-anchor="middle">Лестница 5 этажа</text></g>
+    <g data-point="Лестница 6 этажа"><rect x="710" y="391" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="417" text-anchor="middle">Лестница 6 этажа</text></g>
+    <g data-point="Лестница 7 этажа"><rect x="710" y="281" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="307" text-anchor="middle">Лестница 7 этажа</text></g>
+    <g data-point="Лестница 8 этажа"><rect x="710" y="189" width="200" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="810" y="215" text-anchor="middle">Лестница 8 этажа</text></g>
+    <g data-point="Лифт 1 этажа"><rect x="153" y="709" width="164" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="235" y="735" text-anchor="middle">Лифт 1 этажа</text></g>
+    <g data-point="Лифт 7 этажа"><rect x="153" y="281" width="164" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="235" y="307" text-anchor="middle">Лифт 7 этажа</text></g>
+    <g data-point="Лифт 8 этажа"><rect x="153" y="189" width="164" height="38" rx="6" fill="#eaf3f9" stroke="#6487a4" stroke-width="1.7"/><text class="node" x="235" y="215" text-anchor="middle">Лифт 8 этажа</text></g>
+    <g data-point="Коридор 7 этажа"><rect x="412" y="281" width="196" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="510" y="307" text-anchor="middle">Коридор 7 этажа</text></g>
+    <g data-point="Коридор 8 этажа"><rect x="412" y="189" width="196" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="510" y="215" text-anchor="middle">Коридор 8 этажа</text></g>
+    <g data-point="Холл 1 этажа"><rect x="415" y="709" width="190" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="510" y="735" text-anchor="middle">Холл 1 этажа</text></g>
+    <g data-point="Аудитория 801"><rect x="300.5" y="122" width="183" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="392" y="148" text-anchor="middle">Аудитория 801</text></g>
+    <g data-point="Кабинет 830"><rect x="546" y="122" width="164" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="628" y="148" text-anchor="middle">Кабинет 830</text></g>
+    <g data-point="Аудитория 701"><rect x="418.5" y="334" width="183" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="510" y="360" text-anchor="middle">Аудитория 701</text></g>
+    <g data-point="Вход"><rect x="326" y="777" width="132" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="392" y="803" text-anchor="middle">Вход</text></g>
+    <g data-point="Столовая"><rect x="546" y="777" width="164" height="38" rx="6" fill="#fff" stroke="#526a7e" stroke-width="1.7"/><text class="node" x="628" y="803" text-anchor="middle">Столовая</text></g>
+  </g>
+  <text class="sub" x="32" y="879">Одна линия обозначает один переход. Расстояние и время в графе не заданы.</text>
+</svg>

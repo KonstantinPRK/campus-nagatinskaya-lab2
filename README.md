@@ -15,7 +15,7 @@
 - `CampusRepository` — граница хранения карты;
 - `RouteFormatter` — вывод результата.
 
-Подробности приведены в `docs/architecture.md`, `docs/data-model.md`, `docs/api.md` и `docs/traceability.md`.
+Материалы ЛР № 3: [компоненты](docs/architecture.md), [ER-модель](docs/data-model.md), [граф кампуса по этажам](docs/diagrams/graph.svg), [контракт API](docs/api.md) и [трассировка требований](docs/traceability.md).
 
 ## Требования
 
