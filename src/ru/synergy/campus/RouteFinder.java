@@ -52,6 +52,15 @@ public final class RouteFinder {
             );
         }
 
+        return findShortestPath(graph, start, destination, blocked);
+    }
+
+    private RouteResult findShortestPath(
+            CampusGraph graph,
+            String start,
+            String destination,
+            Set<String> blocked
+    ) {
         Queue<String> queue = new ArrayDeque<>();
         Set<String> visited = new HashSet<>();
         Map<String, String> previous = new HashMap<>();
