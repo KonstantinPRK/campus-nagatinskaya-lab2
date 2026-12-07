@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="725" viewBox="0 0 1000 725" role="img">
+<title>Компоненты интерактивного режима навигатора</title>
+<desc>Main собирает объекты и запускает RouteConsole. Для получения списка и поиска RouteConsole использует RouteController, для подготовки текста использует RouteFormatter. Контроллер вызывает RouteService, сервис использует хранилище карты и RouteFinder.</desc>
+<defs><marker id="uses" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6" viewBox="0 0 13 13" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#58416E" stroke-width="2.2"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#332740}.head{font-size:25px;font-weight:bold}.name{font-size:25px;font-weight:bold}.body{font-size:20px}.label{font-size:19px;font-weight:bold;fill:#533B69}.note{font-size:19px;fill:#493B55}.dep{fill:none;stroke:#58416E;stroke-width:2.4;stroke-dasharray:8 5;marker-end:url(#uses)}</style>
+<rect width="1000" height="725" fill="white"/>
+<rect x="12" y="12" width="976" height="607" rx="8" fill="#FDFAFF" stroke="#84718F" stroke-width="2"/>
+<text x="31" y="43" text-anchor="start" class="head">Интерактивный режим</text>
+<text x="968" y="42" text-anchor="end" class="note">Один процесс Java</text>
+<rect x="37" y="69" width="348" height="74" rx="7" stroke="#756286" stroke-width="2" fill="#F2ECF7"/>
+<text x="52" y="100" text-anchor="start" class="name">Main</text>
+<text x="52" y="128" text-anchor="start" class="body">Собирает объекты приложения.</text>
+<g fill="#FFFFFF" stroke="#756286" stroke-width="1.5"><rect x="350" y="82" width="19" height="16"/><rect x="346" y="85" width="8" height="3"/><rect x="346" y="91" width="8" height="3"/></g>
+<rect x="610" y="69" width="353" height="74" rx="7" stroke="#756286" stroke-width="2" fill="#F2ECF7"/>
+<text x="625" y="100" text-anchor="start" class="name">RouteConsole</text>
+<text x="625" y="128" text-anchor="start" class="body">Читает ввод и выводит результат.</text>
+<g fill="#FFFFFF" stroke="#756286" stroke-width="1.5"><rect x="928" y="82" width="19" height="16"/><rect x="924" y="85" width="8" height="3"/><rect x="924" y="91" width="8" height="3"/></g>
+<rect x="37" y="219" width="348" height="74" rx="7" stroke="#756286" stroke-width="2" fill="#F2ECF7"/>
+<text x="52" y="250" text-anchor="start" class="name">RouteFormatter</text>
+<text x="52" y="278" text-anchor="start" class="body">Готовит строку для печати.</text>
+<g fill="#FFFFFF" stroke="#756286" stroke-width="1.5"><rect x="350" y="232" width="19" height="16"/><rect x="346" y="235" width="8" height="3"/><rect x="346" y="241" width="8" height="3"/></g>
+<rect x="610" y="219" width="353" height="74" rx="7" stroke="#756286" stroke-width="2" fill="#F2ECF7"/>
+<text x="625" y="250" text-anchor="start" class="name">RouteController</text>
+<text x="625" y="278" text-anchor="start" class="body">Возвращает ответ ApiResponse.</text>
+<g fill="#FFFFFF" stroke="#756286" stroke-width="1.5"><rect x="928" y="232" width="19" height="16"/><rect x="924" y="235" width="8" height="3"/><rect x="924" y="241" width="8" height="3"/></g>
+<rect x="325" y="365" width="350" height="74" rx="7" stroke="#756286" stroke-width="2" fill="#F2ECF7"/>
+<text x="340" y="396" text-anchor="start" class="name">RouteService</text>
+<text x="340" y="424" text-anchor="start" class="body">Получает карту, запускает поиск.</text>
+<g fill="#FFFFFF" stroke="#756286" stroke-width="1.5"><rect x="640" y="378" width="19" height="16"/><rect x="636" y="381" width="8" height="3"/><rect x="636" y="387" width="8" height="3"/></g>
+<rect x="37" y="508" width="348" height="92" rx="7" stroke="#756286" stroke-width="2" fill="#F2ECF7"/>
+<text x="52" y="539" text-anchor="start" class="name">Хранилище карты</text>
+<text x="52" y="567" text-anchor="start" class="body">InMemoryCampusRepository</text>
+<text x="52" y="591" text-anchor="start" class="body">реализует CampusRepository.</text>
+<g fill="#FFFFFF" stroke="#756286" stroke-width="1.5"><rect x="350" y="521" width="19" height="16"/><rect x="346" y="524" width="8" height="3"/><rect x="346" y="530" width="8" height="3"/></g>
+<rect x="610" y="508" width="353" height="92" rx="7" stroke="#756286" stroke-width="2" fill="#F2ECF7"/>
+<text x="625" y="539" text-anchor="start" class="name">RouteFinder</text>
+<text x="625" y="567" text-anchor="start" class="body">Ищет путь в графе.</text>
+<text x="625" y="591" text-anchor="start" class="body">Возвращает RouteResult.</text>
+<g fill="#FFFFFF" stroke="#756286" stroke-width="1.5"><rect x="928" y="521" width="19" height="16"/><rect x="924" y="524" width="8" height="3"/><rect x="924" y="530" width="8" height="3"/></g>
+<path class="dep" d="M385 106H607"/>
+<text x="499" y="94" text-anchor="middle" class="label">run()</text>
+<path class="dep" d="M675 143V175H212V216"/>
+<text x="453" y="165" text-anchor="middle" class="label">format(…)</text>
+<path class="dep" d="M735 143V216"/>
+<text x="750" y="169" text-anchor="start" class="label">listPoints()</text>
+<text x="750" y="193" text-anchor="start" class="label">searchRoute(request)</text>
+<path class="dep" d="M835 293V329H501V362"/>
+<text x="667" y="318" text-anchor="middle" class="label">listPoints() / findRoute(request)</text>
+<path class="dep" d="M416 439V476H211V505"/>
+<text x="314" y="467" text-anchor="middle" class="label">getGraph()</text>
+<path class="dep" d="M580 439V476H789V505"/>
+<text x="687" y="467" text-anchor="middle" class="label">findRoute(…)</text>
+<path class="dep" d="M35 650H94"/>
+<text x="108" y="656" text-anchor="start" class="note">Зависимость направлена от вызывающего компонента к поставщику операции.</text>
+<text x="35" y="687" text-anchor="start" class="note">Например, RouteService вызывает getGraph() у хранилища и получает объект CampusGraph.</text>
+<text x="35" y="713" text-anchor="start" class="note">Данные ответа возвращаются вызывающему компоненту.</text>
+</svg>

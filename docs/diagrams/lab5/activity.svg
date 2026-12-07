@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1036" viewBox="0 0 1000 1036" role="img">
+<title>Интерактивный ввод маршрута и обработка результата</title>
+<desc>Три поля запроса заполняются по порядку. Ошибка повторяет текущее поле. Команда q или конец ввода завершает сеанс. Результат выводится, после чего можно задать следующий маршрут.</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0 L8 4 L0 8 Z" fill="#355B54"/></marker></defs>
+<style>
+text{font-family:Arial,sans-serif;fill:#173D36}
+.main{font-size:23px;font-weight:bold}.sub{font-size:21px}.guard{font-size:20px;font-weight:bold;fill:#275B4F}.legend{font-size:20px;fill:#32564E}
+.flow{stroke:#355B54;stroke-width:2.6;fill:none;marker-end:url(#arrow)}
+</style>
+<rect width="1000" height="1036" fill="white"/>
+<circle cx="360" cy="14" r="10" fill="#355B54"/>
+<path class="flow" d="M360 24V40"/>
+<rect x="135" y="43" width="450" height="69" rx="15" fill="#EAF4F0" stroke="#426B60" stroke-width="2.4"/>
+<text x="360.0" y="74.5" text-anchor="middle" class="main">Показать список точек</text>
+<text x="360.0" y="100.5" text-anchor="middle" class="sub">Номера от 1 до N · один раз за сеанс</text>
+<path class="flow" d="M360 112V132"/>
+<path d="M350 145L360 135L370 145L360 155Z" fill="#FFFFFF" stroke="#426B60" stroke-width="2.4"/>
+<path class="flow" d="M360 156V173"/>
+<rect x="135" y="176" width="450" height="62" rx="15" fill="#EAF4F0" stroke="#426B60" stroke-width="2.4"/>
+<text x="360.0" y="204.0" text-anchor="middle" class="main">Начать новый запрос</text>
+<text x="360.0" y="230.0" text-anchor="middle" class="sub">Первое поле — номер начала</text>
+<path class="flow" d="M360 238V253"/>
+<path d="M350 266L360 256L370 266L360 276Z" fill="#FFFFFF" stroke="#426B60" stroke-width="2.4"/>
+<path class="flow" d="M360 277V294"/>
+<rect x="135" y="297" width="450" height="61" rx="15" fill="#EAF4F0" stroke="#426B60" stroke-width="2.4"/>
+<text x="360.0" y="324.5" text-anchor="middle" class="main">Прочитать строку</text>
+<text x="360.0" y="350.5" text-anchor="middle" class="sub">Ввод для текущего поля</text>
+<path class="flow" d="M360 358V376"/>
+<path d="M175 415L360 378L545 415L360 452Z" fill="#F5F9F7" stroke="#426B60" stroke-width="2.6"/>
+<text x="360" y="422" text-anchor="middle" class="sub">q или конец ввода?</text>
+<path class="flow" d="M175 415H100"/>
+<text x="137" y="403" text-anchor="middle" class="guard">[да]</text>
+<circle cx="83" cy="415" r="13" fill="#FFF" stroke="#355B54" stroke-width="2.6"/><circle cx="83" cy="415" r="8" fill="#355B54"/>
+<path class="flow" d="M360 452V479"/>
+<text x="374" y="474" text-anchor="start" class="guard">[нет]</text>
+<path d="M175 523L360 481L545 523L360 565Z" fill="#F5F9F7" stroke="#426B60" stroke-width="2.6"/>
+<text x="360" y="530" text-anchor="middle" class="sub">Допустимый ввод?</text>
+<path class="flow" d="M545 523H607"/>
+<text x="575" y="511" text-anchor="middle" class="guard">[нет]</text>
+<rect x="610" y="490" width="270" height="66" rx="15" fill="#F9F4E7" stroke="#847244" stroke-width="2.4"/>
+<text x="745.0" y="520.0" text-anchor="middle" class="main">Сообщить об ошибке</text>
+<text x="745.0" y="546.0" text-anchor="middle" class="sub">Повторить то же поле</text>
+<path class="flow" d="M880 523H913"/>
+<path d="M916 523L926 513L936 523L926 533Z" fill="#FFFFFF" stroke="#426B60" stroke-width="2.4"/>
+<path class="flow" d="M926 512V266H373"/>
+<path class="flow" d="M360 565V594"/>
+<text x="374" y="587" text-anchor="start" class="guard">[да]</text>
+<rect x="135" y="597" width="450" height="55" rx="15" fill="#EAF4F0" stroke="#426B60" stroke-width="2.4"/>
+<text x="360.0" y="632.5" text-anchor="middle" class="main">Сохранить значение поля</text>
+<path class="flow" d="M360 652V671"/>
+<path d="M175 708L360 673L545 708L360 743Z" fill="#F5F9F7" stroke="#426B60" stroke-width="2.6"/>
+<text x="360" y="715" text-anchor="middle" class="sub">Заполнены все три поля?</text>
+<path class="flow" d="M545 708H607"/>
+<text x="575" y="695" text-anchor="middle" class="guard">[нет]</text>
+<rect x="610" y="679" width="270" height="58" rx="15" fill="#EAF4F0" stroke="#426B60" stroke-width="2.4"/>
+<text x="745.0" y="716.0" text-anchor="middle" class="main">Сменить поле ввода</text>
+<path class="flow" d="M880 708H926V536"/>
+<path class="flow" d="M360 743V773"/>
+<text x="374" y="767" text-anchor="start" class="guard">[да]</text>
+<rect x="135" y="776" width="450" height="62" rx="15" fill="#EAF4F0" stroke="#426B60" stroke-width="2.4"/>
+<text x="360.0" y="804.0" text-anchor="middle" class="main">Передать готовый запрос</text>
+<text x="360.0" y="830.0" text-anchor="middle" class="sub">RouteController.searchRoute(request)</text>
+<path class="flow" d="M360 838V857"/>
+<rect x="135" y="860" width="450" height="63" rx="15" fill="#EAF4F0" stroke="#426B60" stroke-width="2.4"/>
+<text x="360.0" y="888.5" text-anchor="middle" class="main">Напечатать результат</text>
+<text x="360.0" y="914.5" text-anchor="middle" class="sub">Маршрут либо код и причину отказа</text>
+<path class="flow" d="M135 892H32V145H347"/>
+<path d="M24 947H976" stroke="#B8CCC3" stroke-width="1.5"/>
+<text x="24" y="973" text-anchor="start" class="legend">Порядок ввода: номер начала → номер назначения → закрытые точки.</text>
+<text x="24" y="1000" text-anchor="start" class="legend">Для закрытий вводят номера через запятую. Пустая строка означает, что закрытий нет.</text>
+<text x="24" y="1028" text-anchor="start" class="legend">Ветви ромба подписаны в квадратных скобках. Малый ромб объединяет входящие переходы.</text>
+</svg>

@@ -1,0 +1,46 @@
+@startuml
+hide circle
+hide empty fields
+hide empty methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #25251F
+skinparam defaultFontSize 17
+skinparam classFontSize 20
+skinparam classFontStyle bold
+skinparam classAttributeFontSize 17
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #FFF2A5
+skinparam classHeaderBackgroundColor #FFE56A
+skinparam classBorderColor #514B36
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #B0AC98
+skinparam packageFontStyle bold
+skinparam packageFontSize 18
+skinparam padding 5
+skinparam nodesep 15
+skinparam dpi 255
+skinparam legendFontSize 16
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor #C7C4B8
+
+frame "До рефакторинга" {
+  class "RouteFinder" as Before {
+    +findRoute(graph : CampusGraph,\n  start : String, destination : String,\n  blockedPoints : Set<String>)\n  : RouteResult
+    -restoreRoute(previous : Map<String, String>,\n  start : String, destination : String)\n  : List<String>
+  }
+}
+frame "После рефакторинга" {
+  class "RouteFinder" as After {
+    +findRoute(graph : CampusGraph,\n  start : String, destination : String,\n  blockedPoints : Set<String>)\n  : RouteResult
+    -findShortestPath(graph : CampusGraph,\n  start : String, destination : String,\n  blocked : Set<String>) : RouteResult
+    -restoreRoute(previous : Map<String, String>,\n  start : String, destination : String)\n  : List<String>
+  }
+}
+Before -[hidden]right- After
+legend left
++ открытая операция     − закрытая операция
+В обеих рамках показан один класс в двух версиях.
+endlegend
+@enduml
